@@ -5,17 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brevet · таблицы</title>
 <meta name="robots" content="noindex">
-<!-- «Tableur Brevet» закрыт (решение владельца от 10.12.2026): таблицы теперь — глава приложения Brevet. -->
-<meta http-equiv="refresh" content="0; url=/brevet/#/ch/tb">
-<script>location.replace('/brevet/#/ch/tb');</script>
+<!-- «Tableur Brevet» закрыт (решение владельца от 10.12.2026): таблицы теперь — глава приложения Brevet.
+     В браузере — сразу переход в Brevet, глава «Таблицы».
+     Со значка на экране «Домой» — без перехода: у такого значка на iPhone своё хранилище, и Brevet открылся бы
+     с пустым прогрессом (прогресс разошёлся бы по двум значкам). Вместо этого — подсказка открыть Brevet со своего значка. -->
+<noscript><meta http-equiv="refresh" content="0; url=/brevet/#/ch/tb"></noscript>
+<script>
+  var home = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!home) location.replace('/brevet/#/ch/tb');
+</script>
 <style>
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
     font: 19px/1.5 -apple-system, system-ui, sans-serif; background: #F7F3EA; color: #1F3558; text-align: center; }
+  main { max-width: 30em; }
   a { color: #1F3558; font-weight: 600; }
+  .home { display: none; }
+  @media (display-mode: standalone) { .home { display: block; } .web { display: none; } }
   @media (prefers-color-scheme: dark) { body { background: #151A24; color: #E8E2D4; } a { color: #E8C27A; } }
 </style>
 </head>
 <body>
-<p>Тренажёр таблиц переехал в приложение Brevet.<br><a href="/brevet/#/ch/tb">Открыть главу «Таблицы»</a></p>
+<main>
+  <p class="web">Тренажёр таблиц переехал в приложение Brevet.<br><a href="/brevet/#/ch/tb">Открыть главу «Таблицы»</a></p>
+  <div class="home" id="home">
+    <p><b>Тренажёр таблиц переехал в приложение Brevet</b> — теперь это глава «Таблицы» с уроками, заданиями и песочницей.</p>
+    <p>Откройте Brevet со своего значка на экране «Домой». Если значка нет — откройте в Safari адрес<br><b>maksimmartynov2000-spec.github.io/brevet</b><br>и добавьте его на экран «Домой».</p>
+    <p>Этот значок больше не нужен — его можно удалить.</p>
+  </div>
+</main>
+<script>
+  /* Safari на iPhone сообщает о значке через navigator.standalone, а не через display-mode */
+  if (home) { document.getElementById('home').style.display = 'block'; document.querySelector('.web').style.display = 'none'; }
+</script>
 </body>
 </html>
